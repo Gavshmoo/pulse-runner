@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PULSE RUNNER">
+  <meta name="theme-color" content="#070913">
+  <title>PULSE RUNNER</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="Pulse Runner game arena"></canvas>
+
+    <div id="global-controls">
+      <button
+        id="mute-btn"
+        class="icon-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle sound"
+      >
+        <span class="mute-icon-on" aria-hidden="true">SFX ON</span>
+        <span class="mute-icon-off" aria-hidden="true">MUTED</span>
+      </button>
+    </div>
+
+    <div id="hud-playing" data-screen="playing" hidden aria-hidden="true">
+      <div class="hud-top-bar">
+        <div class="hud-metrics">
+          <div class="metric-pill">
+            <span class="metric-label">SCORE</span>
+            <span id="score-value" class="metric-value">0</span>
+          </div>
+          <div class="metric-pill metric-combo">
+            <span class="metric-label">COMBO</span>
+            <span id="combo-value" class="metric-value">1.0x</span>
+          </div>
+        </div>
+        <button
+          id="pause-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Pause game"
+        >II</button>
+      </div>
+
+      <div class="powerup-bar" aria-live="polite">
+        <div class="powerup-badge" data-powerup="shield" hidden aria-hidden="true">
+          <span class="powerup-name">SHIELD</span>
+          <span class="powerup-timer">ACTIVE</span>
+        </div>
+        <div class="powerup-badge" data-powerup="chrono" hidden aria-hidden="true">
+          <span class="powerup-name">CHRONO</span>
+          <span class="powerup-timer">5.0s</span>
+        </div>
+        <div class="powerup-badge" data-powerup="magnet" hidden aria-hidden="true">
+          <span class="powerup-name">MAGNET</span>
+          <span class="powerup-timer">6.0s</span>
+        </div>
+        <div class="powerup-badge" data-powerup="overdrive" hidden aria-hidden="true">
+          <span class="powerup-name">OVERDRIVE</span>
+          <span class="powerup-timer">4.5s</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="overlay-screen" data-screen="title">
+      <div class="glass-card">
+        <p class="eyebrow">NEON ARCADE SURVIVAL</p>
+        <h1 class="game-title">PULSE<br>RUNNER</h1>
+        <p class="subtitle">Drag anywhere to steer. Graze hazards to charge your multiplier.</p>
+        <div class="stat-row">
+          <span class="stat-label">HIGH SCORE</span>
+          <span id="high-score-value" class="stat-value">0</span>
+        </div>
+        <button id="start-btn" class="primary-btn" type="button">LAUNCH RUN</button>
+        <p class="controls-hint">Touch Drag · Arrow Keys / WASD · P to Pause</p>
+      </div>
+    </section>
+
+    <section class="overlay-screen" data-screen="paused" hidden aria-hidden="true">
+      <div class="glass-card">
+        <p class="eyebrow">SYSTEM STANDBY</p>
+        <h2 class="overlay-title">PAUSED</h2>
+        <button id="resume-btn" class="primary-btn" type="button">RESUME</button>
+      </div>
+    </section>
+
+    <section class="overlay-screen" data-screen="game_over" hidden aria-hidden="true">
+      <div class="glass-card">
+        <p class="eyebrow">SIGNAL LOST</p>
+        <h2 class="overlay-title">GAME OVER</h2>
+        <div id="new-high-score-badge" class="high-score-badge" hidden aria-hidden="true">
+          NEW HIGH SCORE
+        </div>
+        <div class="summary-grid">
+          <div class="stat-row">
+            <span class="stat-label">FINAL SCORE</span>
+            <span id="final-score-value" class="stat-value">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">BEST COMBO</span>
+            <span id="best-combo-value" class="stat-value">1.0x</span>
+          </div>
+        </div>
+        <button id="restart-btn" class="primary-btn" type="button">PLAY AGAIN</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

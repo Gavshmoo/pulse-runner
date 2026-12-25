@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#112244" />
+      <stop offset="55%" stop-color="#0b1024" />
+      <stop offset="100%" stop-color="#070913" />
+    </radialGradient>
+    <linearGradient id="shipGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#a5f3fc" />
+      <stop offset="55%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#070913" />
+  <circle cx="256" cy="256" r="220" fill="url(#bgGlow)" />
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-opacity="0.85" />
+  <circle cx="256" cy="256" r="144" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="18 14" stroke-opacity="0.55" />
+  <!-- Orbital energy nodes -->
+  <circle cx="118" cy="176" r="14" fill="#facc15" />
+  <circle cx="118" cy="176" r="22" fill="#facc15" fill-opacity="0.22" />
+  <circle cx="394" cy="336" r="14" fill="#f43f5e" />
+  <circle cx="394" cy="336" r="22" fill="#f43f5e" fill-opacity="0.22" />
+  <!-- Thruster plume -->
+  <polygon points="256,408 228,334 284,334" fill="#fb923c" fill-opacity="0.9" />
+  <polygon points="256,386 240,334 272,334" fill="#facc15" />
+  <!-- Pulse ship -->
+  <polygon points="256,112 346,336 256,296 166,336" fill="url(#shipGrad)" stroke="#e0f2fe" stroke-width="5" stroke-linejoin="round" />
+  <polygon points="256,162 292,290 256,272 220,290" fill="#070913" fill-opacity="0.55" />
+  <circle cx="256" cy="222" r="12" fill="#facc15" />
+</svg>
